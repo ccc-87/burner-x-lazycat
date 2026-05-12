@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+server/node_modules/
+
+# Lazycat build outputs and install packages
+lzc-dist/
+*.lpk
+
+# Bundled local tooling/cache
+tools/npm/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+*.orig
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

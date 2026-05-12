@@ -1,0 +1,43 @@
+application:
+  subdomain: burner-x
+  oidc_redirect_path: /api/auth/oidc/callback
+  multi_instance: true
+  background_task: false
+  public_path:
+    - /public/
+    - /css/
+    - /js/
+    - /views/
+    - /admin/
+  upstreams:
+    - location: /
+      backend: http://app:3000
+      disable_trim_location: true
+services:
+  app:
+    image: registry.lazycat.cloud/u30387910/library/node:e6ae6c222296b29f
+    command: /bin/sh /lzcapp/pkg/content/lzc/run.sh
+    depends_on:
+      - db
+    environment:
+      - OIDC_CLIENT_ID=${LAZYCAT_AUTH_OIDC_CLIENT_ID}
+      - OIDC_CLIENT_SECRET=${LAZYCAT_AUTH_OIDC_CLIENT_SECRET}
+      - OIDC_ISSUER_URI=${LAZYCAT_AUTH_OIDC_ISSUER_URI}
+      - OIDC_ISSUER=${LAZYCAT_AUTH_OIDC_ISSUER}
+      - OIDC_AUTH_URI=${LAZYCAT_AUTH_OIDC_AUTH_URI}
+      - OIDC_TOKEN_URI=${LAZYCAT_AUTH_OIDC_TOKEN_URI}
+      - OIDC_USERINFO_URI=${LAZYCAT_AUTH_OIDC_USERINFO_URI}
+  db:
+    image: registry.lazycat.cloud/u30387910/library/postgres:c1a288cc1026e793
+    environment:
+      - POSTGRES_USER=paperburner
+      - POSTGRES_PASSWORD=paperburner
+      - POSTGRES_DB=paperburner
+    binds:
+      - /lzcapp/var/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U paperburner -d paperburner"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s

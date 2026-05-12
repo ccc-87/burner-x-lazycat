@@ -1,0 +1,5 @@
+buildscript: powershell -ExecutionPolicy Bypass -File ./lzc/build-package.ps1
+manifest: ./lzc-manifest.yml
+contentdir: ./lzc-dist
+pkgout: ./
+icon: ./lzc-icon.png

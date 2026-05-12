@@ -1,0 +1,29 @@
+package: cloud.lazycat.app.burner-x
+version: 2.0.13
+name: Paper Burner X
+description: AI文献识别、翻译、阅读与智能分析工具
+author: Feather-2
+license: AGPL-3.0
+homepage: https://github.com/Feather-2/Burner-X
+min_os_version: "1.5.0"
+unsupported_platforms:
+  - ios
+  - android
+permissions:
+  required:
+    - net.internet
+    - net.lan
+    - document.private
+locales:
+  zh:
+    name: Paper Burner X
+    description: AI文献识别、翻译、阅读与智能分析工具
+  zh_CN:
+    name: Paper Burner X
+    description: AI文献识别、翻译、阅读与智能分析工具
+  en:
+    name: Paper Burner X
+    description: An AI-powered paper reading, translation, OCR, and analysis workspace.
+  ja:
+    name: Paper Burner X
+    description: AIによる論文の識別、翻訳、閲覧、分析ツール
